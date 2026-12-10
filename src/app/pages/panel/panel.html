@@ -1,0 +1,9 @@
+<h1>Panel del personal</h1>
+
+@if (yo(); as u) {
+  <p>Hola, {{ u.nombre }}. Tu rol es <b>{{ u.rol }}</b>.</p>
+} @else {
+  <p>Verificando tu sesión…</p>
+}
+
+<button (click)="salir()">Cerrar sesión</button>
