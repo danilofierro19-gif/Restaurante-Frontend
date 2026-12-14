@@ -1,3 +1,6 @@
+[build]
+  publish = "dist/RestauranteItq/browser"
+
 [[plugins]]
 package = "@netlify/angular-runtime"
 
