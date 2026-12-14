@@ -1,16 +1,13 @@
-"options": {
-  "browser": "src/main.ts",
-  "tsConfig": "tsconfig.app.json",
-  "assets": [
-    {
-      "glob": "**/*",
-      "input": "public"
-    }
-  ],
-  "styles": [
-    "src/styles.css"
-  ],
-  "security": {
-    "allowedHosts": []
-  }
-},
+[build]
+  publish = "dist/RestauranteItq/browser"
+
+[[redirects]]
+from = "/api/*"
+to = "http://restauranteitqnet.tryasp.net/:splat"
+status = 200
+force = true
+
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200
