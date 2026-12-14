@@ -16,7 +16,7 @@ export class Panel {
   auth = inject(Auth);
 
   // Ruta protegida de la API: solo responde 200 si llega el token
-  yo = toSignal(this.http.get<Usuario>('http://localhost:5153/auth/yo'));
+ yo = toSignal(this.http.get<Usuario>('/api/auth/yo'));
 
   salir() {
     this.auth.salir();

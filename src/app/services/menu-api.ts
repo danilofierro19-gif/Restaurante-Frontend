@@ -7,7 +7,7 @@ export class MenuApi {
     private http = inject(HttpClient);
 
     // Agrega la ruta del endpoint al final de la URL base
-    private url = 'http://localhost:5153/platos';
+   private url = '/api/platos';
 
     platos() {
         return this.http.get<Plato[]>(this.url);

@@ -6,7 +6,7 @@ import { LoginRespuesta, Usuario } from '../models/auth';
 @Injectable({ providedIn: 'root' })
 export class Auth {
   private http = inject(HttpClient);
-  private url = 'http://localhost:5153/auth';
+  private url = '/api/auth';
 
   // Quién inició sesión (null = nadie). Se lee al abrir la app.
   usuario = signal<Usuario | null>(this.leer());

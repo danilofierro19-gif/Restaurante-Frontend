@@ -14,7 +14,7 @@ export class ReporteApi {
   private http = inject(HttpClient);
 
   dia(fecha: string): Observable<ReporteDia> {
-    return this.http.get<ReporteDia>('http://localhost:5153/reportes/dia',
-      { params: new HttpParams().set('fecha', fecha) });
+    return this.http.get<ReporteDia>('/api/reportes/dia',
+  { params: new HttpParams().set('fecha', fecha) });
   }
 }

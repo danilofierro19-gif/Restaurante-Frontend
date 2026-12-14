@@ -1,0 +1,8 @@
+[[plugins]]
+package = "@netlify/angular-runtime"
+
+[[redirects]]
+from = "/api/*"
+to = "http://restauranteitqnet.tryasp.net/:splat"
+status = 200
+force = true
