@@ -1,12 +1,27 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject, signal } from '@angular/core';
+import {
+  Router,
+  RouterLink,
+  RouterLinkActive,
+  RouterOutlet,
+} from '@angular/router';
+import { Auth } from './services/auth';
+import { Pedidos } from './services/pedidos';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
+  private router = inject(Router);
+  auth = inject(Auth);
+  pedidos = inject(Pedidos);
   protected readonly title = signal('RestauranteItq');
+
+  salir() {
+    this.auth.salir();
+    this.router.navigate(['/login']);
+  }
 }

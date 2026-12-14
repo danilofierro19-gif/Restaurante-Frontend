@@ -1,4 +1,4 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { tap } from 'rxjs';
 import { LoginRespuesta, Usuario } from '../models/auth';
@@ -10,6 +10,28 @@ export class Auth {
 
   // Quién inició sesión (null = nadie). Se lee al abrir la app.
   usuario = signal<Usuario | null>(this.leer());
+  rol = computed(() => this.usuario()?.rol ?? null);
+
+  tieneRol(...roles: string[]): boolean {
+    const rolActual = this.rol();
+    return this.estaLogueado() && !!rolActual && roles.includes(rolActual);
+  }
+
+  inicio(): string {
+    if (!this.estaLogueado()) {
+      return '/login';
+    }
+    switch (this.rol()) {
+      case 'Administrador':
+        return '/panel';
+      case 'Mesero':
+        return '/mesero';
+      case 'Cocina':
+        return '/cocina';
+      default:
+        return '/login';
+    }
+  }
 
   login(correo: string, password: string) {
     return this.http

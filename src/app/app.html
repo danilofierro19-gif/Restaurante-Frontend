@@ -1,1 +1,31 @@
-<router-outlet/>
+<nav class="barra">
+  <div class="enlaces">
+    @if (auth.estaLogueado() && auth.usuario(); as u) {
+      @if (auth.tieneRol('Administrador')) {
+        <a routerLink="/panel" routerLinkActive="activo">Panel</a>
+        <a routerLink="/reporte" routerLinkActive="activo">Reporte</a>
+      }
+      @if (auth.tieneRol('Mesero', 'Administrador')) {
+        <a routerLink="/mesero" routerLinkActive="activo">Mesero</a>
+      }
+      @if (auth.tieneRol('Cocina', 'Administrador')) {
+        <a routerLink="/cocina" routerLinkActive="activo">
+          Cocina
+          <span class="badge">{{ pedidos.cantidadActivos() }}</span>
+        </a>
+      }
+    } @else {
+      <a routerLink="/menu" routerLinkActive="activo">Menú</a>
+      <a routerLink="/login" routerLinkActive="activo">Iniciar sesión</a>
+    }
+  </div>
+
+  @if (auth.estaLogueado() && auth.usuario(); as u) {
+    <div class="sesion">
+      <span class="usuario">{{ u.nombre }} · {{ u.rol }}</span>
+      <button type="button" class="btn-salir" (click)="salir()">Salir</button>
+    </div>
+  }
+</nav>
+
+<router-outlet />

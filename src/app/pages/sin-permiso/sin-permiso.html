@@ -1,0 +1,9 @@
+<section class="sin-permiso">
+  <h1>No tienes permiso</h1>
+  @if (auth.rol(); as rol) {
+    <p>Tu rol (<strong>{{ rol }}</strong>) no tiene acceso a esta pantalla.</p>
+  } @else {
+    <p>No tienes autorización para acceder a esta pantalla.</p>
+  }
+  <a class="btn-volver" [routerLink]="auth.inicio()">Volver a mi inicio</a>
+</section>

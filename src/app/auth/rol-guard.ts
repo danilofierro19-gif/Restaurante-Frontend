@@ -3,10 +3,18 @@ import { CanActivateFn, Router } from '@angular/router';
 import { Auth } from '../services/auth';
 
 export const rolGuard: CanActivateFn = (route) => {
-  const usuario = inject(Auth).usuario();
+  const auth = inject(Auth);
   const router = inject(Router);
-  const roles = (route.data['roles'] as string[]) ?? [];
 
-  if (!usuario) return router.createUrlTree(['/login']);
-  return roles.includes(usuario.rol) ? true : router.createUrlTree(['/']);
+  if (!auth.estaLogueado()) {
+    auth.salir();
+    return router.createUrlTree(['/login']);
+  }
+
+  const roles = (route.data['roles'] as string[]) ?? [];
+  if (auth.tieneRol(...roles)) {
+    return true;
+  }
+
+  return router.createUrlTree(['/sin-permiso']);
 };

@@ -22,8 +22,7 @@ export class Login {
     this.error.set('');
     this.cargando.set(true);
     this.auth.login(this.correo, this.password).subscribe({
-      // Tu redirección por rol se mantiene; cambia '/' por '/panel' cuando exista el Panel
-      next: () => this.router.navigate(['/panel']),
+      next: () => this.router.navigateByUrl(this.auth.inicio()),
       error: () => {
         this.error.set('Correo o contraseña incorrectos.');
         this.cargando.set(false);

@@ -1,9 +1,44 @@
-<h1>Panel del personal</h1>
+<section class="panel">
+  <h1>Panel del personal</h1>
 
-@if (yo(); as u) {
-  <p>Hola, {{ u.nombre }}. Tu rol es <b>{{ u.rol }}</b>.</p>
-} @else {
-  <p>Verificando tu sesión…</p>
-}
+  @if (yo(); as u) {
+    <p>Hola, {{ u.nombre }}. Tu rol es <b>{{ u.rol }}</b>.</p>
+  } @else {
+    <p>Verificando tu sesión…</p>
+  }
 
-<button (click)="salir()">Cerrar sesión</button>
+  <button type="button" (click)="salir()">Cerrar sesión</button>
+
+  @if (auth.tieneRol('Administrador')) {
+    <section class="personal">
+      <h2>Personal registrado</h2>
+
+      @if (errorPersonal()) {
+        <p class="error" role="alert">{{ errorPersonal() }}</p>
+      }
+
+      @if (personal().length) {
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Correo</th>
+              <th>Rol</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (u of personal(); track u.id) {
+              <tr>
+                <td>{{ u.nombre }}</td>
+                <td>{{ u.correo }}</td>
+                <td>{{ u.rol }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else if (!errorPersonal()) {
+        <p>No hay personal registrado.</p>
+      }
+    </section>
+  }
+</section>

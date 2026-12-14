@@ -1,0 +1,63 @@
+<section class="mesero">
+  <header class="cabecera">
+    <div>
+      <h1>Mesero</h1>
+      <p class="subtitulo">Pedidos activos: {{ lista().length }}</p>
+    </div>
+    <button type="button" class="btn-actualizar" (click)="cargar()">Actualizar</button>
+  </header>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  <div class="columnas">
+    <section class="columna">
+      <h2>Nuevos ({{ porConfirmar().length }})</h2>
+      @for (p of porConfirmar(); track p.id) {
+        <article class="ticket">
+          <div>
+            <strong>Mesa {{ p.mesa }}</strong> · Pedido #{{ p.id }}
+            <div class="detalle">{{ p.estado }} · {{ p.total | currency }}</div>
+          </div>
+          @if (auth.tieneRol('Mesero')) {
+            <button type="button" (click)="avanzar(p.id)">Confirmar</button>
+          }
+        </article>
+      } @empty {
+        <p class="vacio">No hay pedidos nuevos.</p>
+      }
+    </section>
+
+    <section class="columna">
+      <h2>En cocina ({{ enCocina().length }})</h2>
+      @for (p of enCocina(); track p.id) {
+        <article class="ticket">
+          <div>
+            <strong>Mesa {{ p.mesa }}</strong> · Pedido #{{ p.id }}
+            <div class="detalle">{{ p.estado }} · {{ p.total | currency }}</div>
+          </div>
+        </article>
+      } @empty {
+        <p class="vacio">No hay pedidos en cocina.</p>
+      }
+    </section>
+
+    <section class="columna">
+      <h2>Listos para entregar ({{ listos().length }})</h2>
+      @for (p of listos(); track p.id) {
+        <article class="ticket">
+          <div>
+            <strong>Mesa {{ p.mesa }}</strong> · Pedido #{{ p.id }}
+            <div class="detalle">{{ p.estado }} · {{ p.total | currency }}</div>
+          </div>
+          @if (auth.tieneRol('Mesero')) {
+            <button type="button" (click)="avanzar(p.id)">Entregar</button>
+          }
+        </article>
+      } @empty {
+        <p class="vacio">No hay pedidos listos.</p>
+      }
+    </section>
+  </div>
+</section>
