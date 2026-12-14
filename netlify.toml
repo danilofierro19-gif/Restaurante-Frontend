@@ -1,11 +1,16 @@
-[build]
-  publish = "dist/RestauranteItq/browser"
-
-[[plugins]]
-package = "@netlify/angular-runtime"
-
-[[redirects]]
-from = "/api/*"
-to = "http://restauranteitqnet.tryasp.net/:splat"
-status = 200
-force = true
+"options": {
+  "browser": "src/main.ts",
+  "tsConfig": "tsconfig.app.json",
+  "assets": [
+    {
+      "glob": "**/*",
+      "input": "public"
+    }
+  ],
+  "styles": [
+    "src/styles.css"
+  ],
+  "security": {
+    "allowedHosts": []
+  }
+},
