@@ -1,0 +1,118 @@
+<section class="form-contenedor">
+  <div class="form-tarjeta">
+    <h1>{{ id ? 'Editar plato' : 'Nuevo plato' }}</h1>
+
+    @if (cargando()) {
+      <p class="estado-carga">Cargando...</p>
+    } @else if (errorCarga()) {
+      <div class="alerta-error" role="alert">
+        <span>{{ errorCarga() }}</span>
+        @if (id) {
+          <button
+            type="button"
+            class="btn btn-secundario"
+            (click)="cargarPlato(id)"
+          >
+            Reintentar
+          </button>
+        }
+      </div>
+      <a class="btn btn-secundario" routerLink="/admin/platos">Volver a la carta</a>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input
+            id="nombre"
+            type="text"
+            formControlName="nombre"
+            placeholder="Ej. Seco de pollo"
+          >
+          @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
+            <p class="campo-error">
+              @if (form.controls.nombre.errors?.['required']) {
+                El nombre es obligatorio.
+              } @else if (form.controls.nombre.errors?.['maxlength']) {
+                El nombre no puede superar los 100 caracteres.
+              }
+            </p>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="descripcion">Descripción</label>
+          <textarea
+            id="descripcion"
+            rows="3"
+            formControlName="descripcion"
+            placeholder="Descripción breve del plato (opcional)"
+          ></textarea>
+          @if (
+            form.controls.descripcion.touched &&
+            form.controls.descripcion.invalid
+          ) {
+            <p class="campo-error">
+              @if (form.controls.descripcion.errors?.['maxlength']) {
+                La descripción no puede superar los 250 caracteres.
+              }
+            </p>
+          }
+        </div>
+
+        <div class="fila-doble">
+          <div class="campo">
+            <label for="precio">Precio</label>
+            <input
+              id="precio"
+              type="number"
+              step="0.01"
+              min="0.01"
+              formControlName="precio"
+            >
+            @if (form.controls.precio.touched && form.controls.precio.invalid) {
+              <p class="campo-error">
+                @if (form.controls.precio.errors?.['required']) {
+                  El precio es obligatorio.
+                } @else if (form.controls.precio.errors?.['min']) {
+                  El precio debe ser mayor a 0.
+                }
+              </p>
+            }
+          </div>
+
+          <div class="campo">
+            <label for="categoriaId">Categoría</label>
+            <select id="categoriaId" formControlName="categoriaId">
+              @for (c of categorias(); track c.id) {
+                <option [ngValue]="c.id">{{ c.nombre }}</option>
+              } @empty {
+                <option [ngValue]="1">Categoría 1</option>
+              }
+            </select>
+            @if (
+              form.controls.categoriaId.touched &&
+              form.controls.categoriaId.invalid
+            ) {
+              <p class="campo-error">La categoría es obligatoria.</p>
+            }
+          </div>
+        </div>
+
+        @if (error()) {
+          <p class="alerta-error" role="alert">{{ error() }}</p>
+        }
+
+        <div class="acciones">
+          <a class="btn btn-secundario" routerLink="/admin/platos">Cancelar</a>
+          <button
+            type="submit"
+            class="btn btn-primario"
+            [disabled]="guardando() || !form.dirty"
+          >
+            {{ guardando() ? 'Guardando…' : 'Guardar' }}
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+</section>

@@ -8,11 +8,18 @@ import { Panel } from './pages/panel/panel';
 import { Cocina } from './pages/cocina/cocina';
 import { Mesero } from './pages/mesero/mesero';
 import { SinPermiso } from './pages/sin-permiso/sin-permiso';
+import { AdminPlatos } from './pages/admin-platos/admin-platos';
+import { PlatoForm } from './pages/plato-form/plato-form';
 import { Reporte } from './reporte/reporte';
 import { authGuard } from './auth/auth.guard';
 import { rolGuard } from './auth/rol-guard';
 import { inicioGuard } from './auth/inicio-guard';
 import { loginGuard } from './auth/login-guard';
+
+const soloAdmin = {
+  canActivate: [rolGuard],
+  data: { roles: ['Administrador'] },
+};
 
 export const routes: Routes = [
   { path: '', component: Inicio, canActivate: [inicioGuard] },
@@ -38,11 +45,9 @@ export const routes: Routes = [
     data: { roles: ['Cocina', 'Administrador'] },
   },
   { path: 'sin-permiso', component: SinPermiso },
-  {
-    path: 'reporte',
-    component: Reporte,
-    canActivate: [rolGuard],
-    data: { roles: ['Administrador'] },
-  },
+  { path: 'admin/platos', component: AdminPlatos, ...soloAdmin },
+  { path: 'admin/platos/nuevo', component: PlatoForm, ...soloAdmin },
+  { path: 'admin/platos/:id', component: PlatoForm, ...soloAdmin },
+  { path: 'reporte', component: Reporte, ...soloAdmin },
   { path: '**', redirectTo: '' },
 ];

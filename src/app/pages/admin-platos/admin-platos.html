@@ -1,0 +1,71 @@
+<section class="admin-platos">
+  <header class="cabecera">
+    <div>
+      <h1>Administrar carta</h1>
+      <p class="subtitulo">Platos disponibles: {{ lista().length }}</p>
+    </div>
+    <a class="btn btn-primario" routerLink="/admin/platos/nuevo">Nuevo plato</a>
+  </header>
+
+  @if (error()) {
+    <div class="alerta-error" role="alert">
+      <span>{{ error() }}</span>
+      <button type="button" class="btn btn-secundario" (click)="cargar()">
+        Reintentar
+      </button>
+    </div>
+  }
+
+  @if (cargando()) {
+    <p class="estado-carga">Cargando...</p>
+  } @else if (lista().length) {
+    <div class="tabla-contenedor">
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of lista(); track p.id) {
+            <tr>
+              <td>
+                <strong>{{ p.nombre }}</strong>
+                @if (p.descripcion) {
+                  <div class="descripcion">{{ p.descripcion }}</div>
+                }
+              </td>
+              <td>{{ nombreCategoria(p) }}</td>
+              <td>{{ p.precio | currency }}</td>
+              <td>
+                <div class="acciones">
+                  <a
+                    class="btn btn-secundario btn-sm"
+                    [routerLink]="['/admin/platos', p.id]"
+                  >
+                    Editar
+                  </a>
+                  <button
+                    type="button"
+                    class="btn btn-peligro btn-sm"
+                    [disabled]="eliminandoId() === p.id"
+                    (click)="eliminar(p)"
+                  >
+                    {{ eliminandoId() === p.id ? 'Eliminando…' : 'Eliminar' }}
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else if (!error()) {
+    <div class="tarjeta-vacia">
+      <p class="vacio">No hay platos</p>
+    </div>
+  }
+</section>

@@ -24,6 +24,10 @@
     <h2>Accesos rápidos</h2>
     <div class="tarjetas-acceso">
       @if (auth.tieneRol('Administrador')) {
+        <a class="tarjeta-acceso" routerLink="/admin/platos">
+          <strong>Administrar carta</strong>
+          <span>Crear, editar y retirar platos del menú.</span>
+        </a>
         <a class="tarjeta-acceso" routerLink="/reporte">
           <strong>Reporte del día</strong>
           <span>Ventas, ticket promedio y top de platos.</span>

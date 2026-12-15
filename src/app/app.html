@@ -25,6 +25,7 @@
     @if (auth.estaLogueado() && auth.usuario(); as u) {
       @if (auth.tieneRol('Administrador')) {
         <a routerLink="/panel" routerLinkActive="activo">Panel</a>
+        <a routerLink="/admin/platos" routerLinkActive="activo">Carta</a>
         <a routerLink="/reporte" routerLinkActive="activo">Reporte</a>
       }
       @if (auth.tieneRol('Mesero', 'Administrador')) {
