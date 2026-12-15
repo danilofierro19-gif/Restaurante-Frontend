@@ -1,43 +1,89 @@
 <section class="panel">
-  <h1>Panel del personal</h1>
+  <header class="panel-cabecera">
+    <div>
+      <h1>Panel del personal</h1>
+      @if (cargandoYo()) {
+        <p class="estado-carga">Cargando...</p>
+      } @else if (errorYo()) {
+        <div class="alerta-error" role="alert">
+          <span>{{ errorYo() }}</span>
+          <button type="button" class="btn btn-secundario" (click)="cargarYo()">
+            Reintentar
+          </button>
+        </div>
+      } @else if (yo(); as u) {
+        <p class="saludo">
+          Hola, <strong>{{ u.nombre }}</strong>. Tu rol es
+          <span class="rol-etiqueta">{{ u.rol }}</span>.
+        </p>
+      }
+    </div>
+  </header>
 
-  @if (yo(); as u) {
-    <p>Hola, {{ u.nombre }}. Tu rol es <b>{{ u.rol }}</b>.</p>
-  } @else {
-    <p>Verificando tu sesión…</p>
-  }
-
-  <button type="button" (click)="salir()">Cerrar sesión</button>
+  <section class="accesos" aria-label="Accesos directos">
+    <h2>Accesos rápidos</h2>
+    <div class="tarjetas-acceso">
+      @if (auth.tieneRol('Administrador')) {
+        <a class="tarjeta-acceso" routerLink="/reporte">
+          <strong>Reporte del día</strong>
+          <span>Ventas, ticket promedio y top de platos.</span>
+        </a>
+      }
+      @if (auth.tieneRol('Mesero', 'Administrador')) {
+        <a class="tarjeta-acceso" routerLink="/mesero">
+          <strong>Mesero</strong>
+          <span>Confirmar pedidos nuevos y entregar los listos.</span>
+        </a>
+      }
+      @if (auth.tieneRol('Cocina', 'Administrador')) {
+        <a class="tarjeta-acceso" routerLink="/cocina">
+          <strong>Cocina</strong>
+          <span>Revisar pedidos confirmados y en preparación.</span>
+        </a>
+      }
+    </div>
+  </section>
 
   @if (auth.tieneRol('Administrador')) {
     <section class="personal">
       <h2>Personal registrado</h2>
 
-      @if (errorPersonal()) {
-        <p class="error" role="alert">{{ errorPersonal() }}</p>
-      }
-
-      @if (personal().length) {
-        <table>
-          <thead>
-            <tr>
-              <th>Nombre</th>
-              <th>Correo</th>
-              <th>Rol</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (u of personal(); track u.id) {
+      @if (cargandoPersonal()) {
+        <p class="estado-carga">Cargando...</p>
+      } @else if (errorPersonal()) {
+        <div class="alerta-error" role="alert">
+          <span>{{ errorPersonal() }}</span>
+          <button
+            type="button"
+            class="btn btn-secundario"
+            (click)="cargarPersonal()"
+          >
+            Reintentar
+          </button>
+        </div>
+      } @else if (personal().length) {
+        <div class="tabla-contenedor">
+          <table>
+            <thead>
               <tr>
-                <td>{{ u.nombre }}</td>
-                <td>{{ u.correo }}</td>
-                <td>{{ u.rol }}</td>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Rol</th>
               </tr>
-            }
-          </tbody>
-        </table>
-      } @else if (!errorPersonal()) {
-        <p>No hay personal registrado.</p>
+            </thead>
+            <tbody>
+              @for (u of personal(); track u.id) {
+                <tr>
+                  <td>{{ u.nombre }}</td>
+                  <td>{{ u.correo }}</td>
+                  <td>{{ u.rol }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <p class="vacio">No hay personal registrado.</p>
       }
     </section>
   }

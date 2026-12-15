@@ -38,7 +38,12 @@ export class Pedidos implements OnDestroy {
   private intervalo?: ReturnType<typeof setInterval>;
 
   lista = signal<PedidoDto[]>([]);
-  cantidadActivos = computed(() => this.lista().length);
+  cantidadActivos = computed(
+    () =>
+      this.lista().filter(
+        (p) => p.estado === 'Confirmado' || p.estado === 'EnPreparacion'
+      ).length
+  );
 
   constructor() {
     if (isPlatformBrowser(this.platformId)) {

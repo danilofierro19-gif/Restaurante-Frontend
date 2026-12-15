@@ -1,15 +1,16 @@
 .mesero {
-  max-width: 1080px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 1.5rem;
+  padding: 1.5rem 1rem 2.5rem;
 }
 
 .cabecera {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 1rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
 }
 
 .cabecera h1 {
@@ -18,70 +19,74 @@
 
 .subtitulo {
   margin: 0.25rem 0 0;
-  color: #555;
-}
-
-.btn-actualizar {
-  padding: 0.5rem 1rem;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  background: #fff;
-  cursor: pointer;
-}
-
-.error {
-  padding: 0.75rem 1rem;
-  border-radius: 6px;
-  background: #fdecea;
-  color: #b00020;
-  margin-bottom: 1rem;
+  color: var(--color-texto-suave);
 }
 
 .columnas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
 }
 
 .columna {
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  padding: 1rem;
-  background: #fafafa;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 1.15rem;
 }
 
 .columna h2 {
-  margin-top: 0;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
+  margin-bottom: 0.9rem;
 }
 
 .ticket {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.75rem;
-  padding: 0.75rem;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  background: #fff;
+  padding: 0.9rem;
+  border: 1px solid var(--color-borde);
+  border-left: 4px solid var(--color-borde);
+  border-radius: calc(var(--radio) - 2px);
+  background-color: var(--color-fondo);
   margin-bottom: 0.75rem;
 }
 
+.ticket:last-child {
+  margin-bottom: 0;
+}
+
+.estado-pendiente {
+  border-left-color: var(--color-alerta);
+}
+
+.estado-cocina {
+  border-left-color: var(--color-primario);
+}
+
+.estado-listo {
+  border-left-color: var(--color-exito);
+}
+
 .detalle {
-  margin-top: 0.25rem;
-  font-size: 0.88rem;
-  color: #555;
+  margin-top: 0.35rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
 }
 
-.ticket button {
-  padding: 0.45rem 0.9rem;
-  border: 0;
-  border-radius: 6px;
-  background: #1f6feb;
-  color: #fff;
-  cursor: pointer;
-}
+@media (max-width: 767px) {
+  .columnas {
+    grid-template-columns: 1fr;
+  }
 
-.vacio {
-  color: #666;
+  .ticket .btn {
+    width: 100%;
+  }
 }

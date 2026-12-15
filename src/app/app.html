@@ -1,4 +1,26 @@
 <nav class="barra">
+  <div class="barra-marca">
+    @if (auth.estaLogueado() && auth.usuario()) {
+      <a
+        class="marca"
+        [routerLink]="auth.inicio()"
+        routerLinkActive="marca-activa"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Restaurante ITQ
+      </a>
+    } @else {
+      <a
+        class="marca"
+        routerLink="/"
+        routerLinkActive="marca-activa"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Restaurante ITQ
+      </a>
+    }
+  </div>
+
   <div class="enlaces">
     @if (auth.estaLogueado() && auth.usuario(); as u) {
       @if (auth.tieneRol('Administrador')) {
@@ -28,4 +50,6 @@
   }
 </nav>
 
-<router-outlet />
+<main class="contenido">
+  <router-outlet />
+</main>

@@ -7,11 +7,14 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { finalize } from 'rxjs';
+import { EstadoPedidoPipe } from '../../pipes/estado-pedido-pipe';
 import { Auth } from '../../services/auth';
 import { Pedidos, mensajeDeError } from '../../services/pedidos';
 
 @Component({
   selector: 'app-cocina',
+  imports: [EstadoPedidoPipe],
   templateUrl: './cocina.html',
   styleUrl: './cocina.css',
 })
@@ -22,6 +25,8 @@ export class Cocina implements OnDestroy {
 
   auth = inject(Auth);
   lista = this.pedidos.lista;
+  cargando = signal(true);
+  procesandoId = signal<number | null>(null);
   error = signal('');
 
   porPreparar = computed(() =>
@@ -32,24 +37,38 @@ export class Cocina implements OnDestroy {
   );
 
   constructor() {
-    this.cargar();
+    this.cargar(true);
     if (isPlatformBrowser(this.platformId)) {
-      this.intervalo = setInterval(() => this.cargar(), 10000);
+      this.intervalo = setInterval(() => this.cargar(false), 10000);
     }
   }
 
-  cargar() {
+  cargar(mostrarCarga = false) {
+    if (mostrarCarga) {
+      this.cargando.set(true);
+    }
     this.pedidos.activos().subscribe({
-      next: () => this.error.set(''),
-      error: (e) => this.error.set(mensajeDeError(e)),
+      next: () => {
+        this.error.set('');
+        this.cargando.set(false);
+      },
+      error: (e) => {
+        this.error.set(mensajeDeError(e));
+        this.cargando.set(false);
+      },
     });
   }
 
   avanzar(id: number) {
-    this.pedidos.avanzar(id).subscribe({
-      next: () => this.cargar(),
-      error: (e) => this.error.set(mensajeDeError(e)),
-    });
+    if (this.procesandoId() !== null) return;
+    this.procesandoId.set(id);
+    this.pedidos
+      .avanzar(id)
+      .pipe(finalize(() => this.procesandoId.set(null)))
+      .subscribe({
+        next: () => this.cargar(false),
+        error: (e) => this.error.set(mensajeDeError(e)),
+      });
   }
 
   ngOnDestroy() {

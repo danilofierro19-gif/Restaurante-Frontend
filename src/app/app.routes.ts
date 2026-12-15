@@ -11,24 +11,38 @@ import { SinPermiso } from './pages/sin-permiso/sin-permiso';
 import { Reporte } from './reporte/reporte';
 import { authGuard } from './auth/auth.guard';
 import { rolGuard } from './auth/rol-guard';
+import { inicioGuard } from './auth/inicio-guard';
+import { loginGuard } from './auth/login-guard';
 
 export const routes: Routes = [
-  { path: '', component: Inicio },
+  { path: '', component: Inicio, canActivate: [inicioGuard] },
   { path: 'carta', component: CartaP },
   { path: 'pedido', component: Pedido },
-  { path: 'menu', component: Menu },          // público (QR)
-  { path: 'login', component: Login },        // público
-  { path: 'panel', component: Panel,
-    canActivate: [authGuard] },               // protegido: solo con sesión
-  { path: 'mesero', component: Mesero,
+  { path: 'menu', component: Menu }, // público (QR)
+  { path: 'login', component: Login, canActivate: [loginGuard] },
+  {
+    path: 'panel',
+    component: Panel,
+    canActivate: [authGuard],
+  },
+  {
+    path: 'mesero',
+    component: Mesero,
     canActivate: [rolGuard],
-    data: { roles: ['Mesero', 'Administrador'] } },
-  { path: 'cocina', component: Cocina,
+    data: { roles: ['Mesero', 'Administrador'] },
+  },
+  {
+    path: 'cocina',
+    component: Cocina,
     canActivate: [rolGuard],
-    data: { roles: ['Cocina', 'Administrador'] } },
-  { path: 'sin-permiso', component: SinPermiso }, // público
-  { path: 'reporte', component: Reporte,
+    data: { roles: ['Cocina', 'Administrador'] },
+  },
+  { path: 'sin-permiso', component: SinPermiso },
+  {
+    path: 'reporte',
+    component: Reporte,
     canActivate: [rolGuard],
-    data: { roles: ['Administrador'] } },     // protegido: solo Administrador
+    data: { roles: ['Administrador'] },
+  },
   { path: '**', redirectTo: '' },
 ];

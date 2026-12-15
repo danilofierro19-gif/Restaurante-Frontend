@@ -1,10 +1,11 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
+import { EstadoPedidoPipe } from '../pipes/estado-pedido-pipe';
 import { ReporteApi, ReporteDia } from './reporte-api';
 
 @Component({
   selector: 'app-reporte',
-  imports: [CurrencyPipe],
+  imports: [CurrencyPipe, EstadoPedidoPipe],
   template: `
     <section class="reporte">
       <header>
@@ -43,7 +44,7 @@ import { ReporteApi, ReporteDia } from './reporte-api';
         <h2>Pedidos por estado</h2>
         @for (e of r.porEstado; track e.estado) {
           <div class="fila">
-            <span>{{ e.estado }}</span>
+            <span>{{ e.estado | estadoPedido }}</span>
             <div class="barra"><div class="relleno" [style.width.%]="porcentaje(e.cantidad)"></div></div>
             <span>{{ e.cantidad }}</span>
           </div>

@@ -1,17 +1,41 @@
-<form class="login" (ngSubmit)="entrar()">
-  <h1>Personal del restaurante</h1>
+<section class="login-contenedor">
+  <form class="login-tarjeta" (ngSubmit)="entrar()">
+    <h1>Personal del restaurante</h1>
+    <p class="login-subtitulo">Ingresa con tu cuenta institucional.</p>
 
-  <label for="correo">Correo</label>
-  <input id="correo" type="email" name="correo" [(ngModel)]="correo" required>
+    <div class="campo">
+      <label for="correo">Correo</label>
+      <input
+        id="correo"
+        type="email"
+        name="correo"
+        [(ngModel)]="correo"
+        placeholder="usuario@itq.ec"
+        required
+      >
+    </div>
 
-  <label for="password">Contraseña</label>
-  <input id="password" type="password" name="password" [(ngModel)]="password" required>
+    <div class="campo">
+      <label for="password">Contraseña</label>
+      <input
+        id="password"
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        required
+      >
+    </div>
 
-  @if (error()) {
-    <p role="alert">{{ error() }}</p>
-  }
+    @if (error()) {
+      <p class="alerta-error" role="alert">{{ error() }}</p>
+    }
 
-  <button type="submit" [disabled]="cargando()">
-    {{ cargando() ? 'Entrando…' : 'Entrar' }}
-  </button>
-</form>
+    <button
+      type="submit"
+      class="btn btn-primario btn-ancho"
+      [disabled]="cargando()"
+    >
+      {{ cargando() ? 'Entrando…' : 'Entrar' }}
+    </button>
+  </form>
+</section>

@@ -4,60 +4,105 @@
       <h1>Mesero</h1>
       <p class="subtitulo">Pedidos activos: {{ lista().length }}</p>
     </div>
-    <button type="button" class="btn-actualizar" (click)="cargar()">Actualizar</button>
+    <button
+      type="button"
+      class="btn btn-secundario"
+      (click)="cargar(false)"
+      [disabled]="cargando()"
+    >
+      Actualizar
+    </button>
   </header>
 
   @if (error()) {
-    <p class="error" role="alert">{{ error() }}</p>
+    <div class="alerta-error" role="alert">
+      <span>{{ error() }}</span>
+      <button type="button" class="btn btn-secundario" (click)="cargar(true)">
+        Reintentar
+      </button>
+    </div>
   }
 
-  <div class="columnas">
-    <section class="columna">
-      <h2>Nuevos ({{ porConfirmar().length }})</h2>
-      @for (p of porConfirmar(); track p.id) {
-        <article class="ticket">
-          <div>
-            <strong>Mesa {{ p.mesa }}</strong> · Pedido #{{ p.id }}
-            <div class="detalle">{{ p.estado }} · {{ p.total | currency }}</div>
-          </div>
-          @if (auth.tieneRol('Mesero')) {
-            <button type="button" (click)="avanzar(p.id)">Confirmar</button>
-          }
-        </article>
-      } @empty {
-        <p class="vacio">No hay pedidos nuevos.</p>
-      }
-    </section>
+  @if (cargando()) {
+    <p class="estado-carga">Cargando...</p>
+  } @else {
+    <div class="columnas">
+      <section class="columna">
+        <h2>Nuevos ({{ porConfirmar().length }})</h2>
+        @for (p of porConfirmar(); track p.id) {
+          <article class="ticket estado-pendiente">
+            <div class="ticket-info">
+              <strong>Mesa {{ p.mesa }}</strong> · Pedido #{{ p.id }}
+              <div class="detalle">
+                <span class="estado-pill pill-alerta">
+                  {{ p.estado | estadoPedido }}
+                </span>
+                <span>{{ p.total | currency }}</span>
+              </div>
+            </div>
+            @if (auth.tieneRol('Mesero')) {
+              <button
+                type="button"
+                class="btn btn-primario"
+                [disabled]="procesandoId() === p.id"
+                (click)="avanzar(p.id)"
+              >
+                {{ procesandoId() === p.id ? 'Enviando...' : 'Confirmar' }}
+              </button>
+            }
+          </article>
+        } @empty {
+          <p class="vacio">No hay pedidos nuevos.</p>
+        }
+      </section>
 
-    <section class="columna">
-      <h2>En cocina ({{ enCocina().length }})</h2>
-      @for (p of enCocina(); track p.id) {
-        <article class="ticket">
-          <div>
-            <strong>Mesa {{ p.mesa }}</strong> · Pedido #{{ p.id }}
-            <div class="detalle">{{ p.estado }} · {{ p.total | currency }}</div>
-          </div>
-        </article>
-      } @empty {
-        <p class="vacio">No hay pedidos en cocina.</p>
-      }
-    </section>
+      <section class="columna">
+        <h2>En cocina ({{ enCocina().length }})</h2>
+        @for (p of enCocina(); track p.id) {
+          <article class="ticket estado-cocina">
+            <div class="ticket-info">
+              <strong>Mesa {{ p.mesa }}</strong> · Pedido #{{ p.id }}
+              <div class="detalle">
+                <span class="estado-pill pill-primario">
+                  {{ p.estado | estadoPedido }}
+                </span>
+                <span>{{ p.total | currency }}</span>
+              </div>
+            </div>
+          </article>
+        } @empty {
+          <p class="vacio">No hay pedidos en cocina.</p>
+        }
+      </section>
 
-    <section class="columna">
-      <h2>Listos para entregar ({{ listos().length }})</h2>
-      @for (p of listos(); track p.id) {
-        <article class="ticket">
-          <div>
-            <strong>Mesa {{ p.mesa }}</strong> · Pedido #{{ p.id }}
-            <div class="detalle">{{ p.estado }} · {{ p.total | currency }}</div>
-          </div>
-          @if (auth.tieneRol('Mesero')) {
-            <button type="button" (click)="avanzar(p.id)">Entregar</button>
-          }
-        </article>
-      } @empty {
-        <p class="vacio">No hay pedidos listos.</p>
-      }
-    </section>
-  </div>
+      <section class="columna">
+        <h2>Listos para entregar ({{ listos().length }})</h2>
+        @for (p of listos(); track p.id) {
+          <article class="ticket estado-listo">
+            <div class="ticket-info">
+              <strong>Mesa {{ p.mesa }}</strong> · Pedido #{{ p.id }}
+              <div class="detalle">
+                <span class="estado-pill pill-exito">
+                  {{ p.estado | estadoPedido }}
+                </span>
+                <span>{{ p.total | currency }}</span>
+              </div>
+            </div>
+            @if (auth.tieneRol('Mesero')) {
+              <button
+                type="button"
+                class="btn btn-exito"
+                [disabled]="procesandoId() === p.id"
+                (click)="avanzar(p.id)"
+              >
+                {{ procesandoId() === p.id ? 'Enviando...' : 'Entregar' }}
+              </button>
+            }
+          </article>
+        } @empty {
+          <p class="vacio">No hay pedidos listos.</p>
+        }
+      </section>
+    </div>
+  }
 </section>

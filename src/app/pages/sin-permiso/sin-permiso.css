@@ -1,18 +1,23 @@
-.sin-permiso {
+.sin-permiso-contenedor {
+  min-height: calc(100vh - 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+}
+
+.sin-permiso-tarjeta {
+  width: 100%;
   max-width: 480px;
-  margin: 3rem auto;
-  padding: 1.5rem;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
+  padding: 2rem;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
   text-align: center;
 }
 
-.btn-volver {
-  display: inline-block;
-  margin-top: 1rem;
-  padding: 0.6rem 1.2rem;
-  border-radius: 6px;
-  background: #1f6feb;
-  color: #fff;
-  text-decoration: none;
+.sin-permiso-tarjeta p {
+  color: var(--color-texto-suave);
+  margin-bottom: 1.5rem;
 }
