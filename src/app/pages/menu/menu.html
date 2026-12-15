@@ -1,1 +1,54 @@
-<p>menu works!</p>
+<section class="menu-publico">
+  <header class="menu-encabezado">
+    <p class="menu-etiqueta">Carta del día</p>
+    <h1>Restaurante ITQ</h1>
+    <p class="menu-bienvenida">
+      Bienvenido a nuestra mesa. Descubre nuestros platos preparados al momento
+      con ingredientes frescos de la casa.
+    </p>
+  </header>
+
+  @if (error()) {
+    <div class="alerta-error" role="alert">
+      <span>{{ error() }}</span>
+      <button type="button" class="btn btn-secundario" (click)="cargar()">
+        Reintentar
+      </button>
+    </div>
+  }
+
+  @if (cargando()) {
+    <p class="estado-carga">Cargando...</p>
+  } @else if (grupos().length) {
+    <div class="categorias">
+      @for (grupo of grupos(); track grupo.categoria) {
+        <section class="categoria-bloque">
+          <h2 class="categoria-titulo">{{ grupo.categoria }}</h2>
+          <div class="grilla-platos">
+            @for (plato of grupo.platos; track plato.id) {
+              <article class="tarjeta-plato">
+                <div class="plato-cuerpo">
+                  <h3>{{ plato.nombre }}</h3>
+                  @if (plato.descripcion) {
+                    <p class="plato-descripcion">{{ plato.descripcion }}</p>
+                  } @else {
+                    <p class="plato-descripcion sin-detalle">
+                      Preparación tradicional de la casa.
+                    </p>
+                  }
+                </div>
+                <div class="plato-pie">
+                  <span class="plato-precio">{{ plato.precio | currency }}</span>
+                </div>
+              </article>
+            }
+          </div>
+        </section>
+      }
+    </div>
+  } @else if (!error()) {
+    <div class="tarjeta-vacia">
+      <p class="vacio">No hay platos disponibles</p>
+    </div>
+  }
+</section>
