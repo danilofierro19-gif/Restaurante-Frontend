@@ -22,6 +22,13 @@
   color: var(--color-texto-suave);
 }
 
+.filtros {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
 .tabla-contenedor {
   overflow-x: auto;
   background-color: var(--color-superficie);
@@ -65,8 +72,15 @@ tbody tr:last-child td {
 
 .acciones {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+.confirmacion-texto {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-error);
 }
 
 .btn-sm {
@@ -90,4 +104,10 @@ tbody tr:last-child td {
   border: 1px solid var(--color-borde);
   border-radius: var(--radio);
   box-shadow: var(--sombra);
+}
+
+@media (max-width: 767px) {
+  .filtros {
+    grid-template-columns: 1fr;
+  }
 }

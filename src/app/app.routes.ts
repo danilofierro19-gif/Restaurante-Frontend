@@ -2,7 +2,6 @@ import { Routes } from '@angular/router';
 import { CartaP } from './carta-p/carta-p';
 import { Inicio } from './inicio';
 import { Pedido } from './pedido/pedido';
-import { Menu } from './pages/menu/menu';
 import { Login } from './pages/login/login';
 import { Panel } from './pages/panel/panel';
 import { Cocina } from './pages/cocina/cocina';
@@ -10,10 +9,10 @@ import { Mesero } from './pages/mesero/mesero';
 import { SinPermiso } from './pages/sin-permiso/sin-permiso';
 import { AdminPlatos } from './pages/admin-platos/admin-platos';
 import { PlatoForm } from './pages/plato-form/plato-form';
+import { PanelPedidos } from './pages/panel-pedidos/panel-pedidos';
 import { Reporte } from './reporte/reporte';
 import { authGuard } from './auth/auth.guard';
 import { rolGuard } from './auth/rol-guard';
-import { inicioGuard } from './auth/inicio-guard';
 import { loginGuard } from './auth/login-guard';
 
 const soloAdmin = {
@@ -22,15 +21,21 @@ const soloAdmin = {
 };
 
 export const routes: Routes = [
-  { path: '', component: Inicio, canActivate: [inicioGuard] },
+  { path: '', component: Inicio },
   { path: 'carta', component: CartaP },
   { path: 'pedido', component: Pedido },
-  { path: 'menu', component: Menu }, // público (QR)
+  { path: 'menu', component: CartaP },
   { path: 'login', component: Login, canActivate: [loginGuard] },
   {
     path: 'panel',
     component: Panel,
     canActivate: [authGuard],
+  },
+  {
+    path: 'pedidos',
+    component: PanelPedidos,
+    canActivate: [rolGuard],
+    data: { roles: ['Administrador', 'Mesero', 'Cocina'] },
   },
   {
     path: 'mesero',

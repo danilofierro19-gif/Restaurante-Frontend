@@ -1,0 +1,87 @@
+<section class="tablero">
+  <header class="cabecera">
+    <div>
+      <h1>Tablero de pedidos</h1>
+      <p class="subtitulo">Pedidos en curso: {{ lista().length }}</p>
+    </div>
+    <button
+      type="button"
+      class="btn btn-secundario"
+      [disabled]="actualizando()"
+      (click)="cargar(false)"
+    >
+      Actualizar
+    </button>
+  </header>
+
+  @if (avisoNuevo()) {
+    <div class="aviso-nuevo" role="status">
+      <span>Pedido nuevo</span>
+      <button
+        type="button"
+        class="btn btn-secundario btn-sm"
+        (click)="avisoNuevo.set(false)"
+      >
+        Cerrar
+      </button>
+    </div>
+  }
+
+  @if (error()) {
+    <div class="alerta-error" role="alert">
+      <span>{{ error() }}</span>
+      <button type="button" class="btn btn-secundario" (click)="cargar(true)">
+        Reintentar
+      </button>
+    </div>
+  }
+
+  @if (cargando()) {
+    <p class="estado-carga">Cargando…</p>
+  } @else {
+    <div class="columnas">
+      @for (col of columnas(); track col.estado) {
+        <section class="columna">
+          <h2>
+            {{ col.estado | estadoPedido }} ({{ col.pedidos.length }})
+          </h2>
+
+          @for (p of col.pedidos; track p.id) {
+            <article class="ticket" [class]="col.clase">
+              <div class="ticket-info">
+                <div class="ticket-cabecera">
+                  <strong>Mesa {{ p.mesa }}</strong> · Pedido #{{ p.id }}
+                </div>
+                <div class="ticket-detalle">
+                  <span class="estado-pill" [class]="col.pill">
+                    {{ p.estado | estadoPedido }}
+                  </span>
+                  <span>{{ p.total | currency }}</span>
+                </div>
+              </div>
+
+              @if (meToca(p)) {
+                <button
+                  type="button"
+                  class="btn btn-primario"
+                  [disabled]="procesandoId() === p.id"
+                  (click)="avanzar(p)"
+                >
+                  {{
+                    procesandoId() === p.id
+                      ? 'Procesando…'
+                      : siguienteAccion(p)
+                  }}
+                </button>
+              } @else {
+                <span class="turno">Le toca a: {{ siguienteRol(p) }}</span>
+              }
+            </article>
+          } @empty {
+            <p class="vacio">Nada aquí</p>
+          }
+        </section>
+      }
+    </div>
+  }
+</section>

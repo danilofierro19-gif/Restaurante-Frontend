@@ -33,6 +33,12 @@
           <span>Ventas, ticket promedio y top de platos.</span>
         </a>
       }
+      @if (auth.tieneRol('Administrador', 'Mesero', 'Cocina')) {
+        <a class="tarjeta-acceso" routerLink="/pedidos">
+          <strong>Tablero de pedidos</strong>
+          <span>Flujo completo de pedidos activos por estado.</span>
+        </a>
+      }
       @if (auth.tieneRol('Mesero', 'Administrador')) {
         <a class="tarjeta-acceso" routerLink="/mesero">
           <strong>Mesero</strong>

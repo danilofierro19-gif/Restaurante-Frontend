@@ -1,23 +1,44 @@
-<h1>Menú del restaurante</h1>
+<section class="carta">
+  <header class="carta-cabecera">
+    <div>
+      <div class="carta-titulo-fila">
+        <h1>Menú del restaurante</h1>
+        @if (carrito.mesa(); as mesa) {
+          <span class="mesa-etiqueta">Mesa {{ mesa }}</span>
+        }
+      </div>
+      <p class="carta-subtitulo">Elige tus platos para armar tu pedido.</p>
+    </div>
 
-<section class="menu">
+    <a class="resumen-pedido" routerLink="/pedido">
+      Tu pedido: {{ carrito.cantidad() }} platos ·
+      {{ carrito.total() | currency }}
+    </a>
+  </header>
 
-  @for (p of platos(); track p.id) {
-
-    <article class="plato">
-
-      <h2>{{ p.nombre }}</h2>
-
-      <p>{{ p.descripcion }}</p>
-
-      <b>{{ p.precio | currency }}</b>
-
-    </article>
-
-  } @empty {
-
-    <p>Cargando el menú…</p>
-
+  @if (error()) {
+    <div class="alerta-error" role="alert">
+      <span>{{ error() }}</span>
+      <button type="button" class="btn btn-secundario" (click)="cargar()">
+        Reintentar
+      </button>
+    </div>
   }
 
+  @if (cargando()) {
+    <p class="estado-carga">Cargando el menú…</p>
+  } @else if (platos().length) {
+    <section class="menu">
+      @for (p of platos(); track p.id) {
+        <app-tarjeta-plato
+          [plato]="p"
+          (agregar)="carrito.agregar($event)"
+        />
+      }
+    </section>
+  } @else if (!error()) {
+    <div class="tarjeta-vacia">
+      <p class="vacio">No hay platos disponibles.</p>
+    </div>
+  }
 </section>

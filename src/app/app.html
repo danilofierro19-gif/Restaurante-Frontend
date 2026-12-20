@@ -28,6 +28,9 @@
         <a routerLink="/admin/platos" routerLinkActive="activo">Carta</a>
         <a routerLink="/reporte" routerLinkActive="activo">Reporte</a>
       }
+      @if (auth.tieneRol('Administrador', 'Mesero', 'Cocina')) {
+        <a routerLink="/pedidos" routerLinkActive="activo">Pedidos</a>
+      }
       @if (auth.tieneRol('Mesero', 'Administrador')) {
         <a routerLink="/mesero" routerLinkActive="activo">Mesero</a>
       }
@@ -38,6 +41,10 @@
         </a>
       }
     } @else {
+      <a routerLink="/carta" routerLinkActive="activo">Carta</a>
+      <a routerLink="/pedido" routerLinkActive="activo">
+        Mi pedido ({{ carrito.cantidad() }})
+      </a>
       <a routerLink="/menu" routerLinkActive="activo">Menú</a>
       <a routerLink="/login" routerLinkActive="activo">Iniciar sesión</a>
     }

@@ -7,12 +7,14 @@ import {
   signal,
 } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
 import { tap } from 'rxjs';
 import { LoginRespuesta, Usuario } from '../models/auth';
 
 @Injectable({ providedIn: 'root' })
 export class Auth {
   private http = inject(HttpClient);
+  private router = inject(Router);
   private platformId = inject(PLATFORM_ID);
   private url = '/api/auth';
 
@@ -75,7 +77,7 @@ export class Auth {
     }
   }
 
-  salir() {
+  limpiar() {
     if (isPlatformBrowser(this.platformId)) {
       try {
         localStorage.removeItem('token');
@@ -86,6 +88,11 @@ export class Auth {
       }
     }
     this.usuario.set(null);
+  }
+
+  salir() {
+    this.limpiar();
+    this.router.navigate(['/login']);
   }
 
   private leer(): Usuario | null {

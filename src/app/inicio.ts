@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Auth } from './services/auth';
+import { Carrito } from './services/carrito';
 
 @Component({
   selector: 'app-inicio',
@@ -9,14 +11,36 @@ import { RouterLink } from '@angular/router';
       <div class="hero-tarjeta">
         <p class="hero-etiqueta">Cocina ecuatoriana &middot; Servicio en mesa</p>
         <h1>Restaurante ITQ</h1>
-        <p class="hero-descripcion">
-          Consulta nuestra carta actualizada desde tu mesa o ingresa al portal
-          del personal para gestionar pedidos y cocina en tiempo real.
-        </p>
-        <div class="hero-acciones">
-          <a class="btn btn-primario btn-grande" routerLink="/menu">Ver menú</a>
-          <a class="btn btn-secundario btn-grande" routerLink="/login">Acceso personal</a>
-        </div>
+
+        @if (auth.estaLogueado() && auth.usuario(); as u) {
+          <p class="hero-saludo">Hola, {{ u.nombre }} · {{ u.rol }}</p>
+          <div class="hero-acciones">
+            <a class="btn btn-primario btn-grande" [routerLink]="auth.inicio()">
+              Ir a mi pantalla
+            </a>
+            @if (auth.tieneRol('Administrador')) {
+              <a
+                class="btn btn-secundario btn-grande"
+                routerLink="/admin/platos"
+              >
+                Administrar platos
+              </a>
+            }
+          </div>
+        } @else {
+          <p class="hero-descripcion">
+            Bienvenido. El personal inicia sesión para administrar.
+          </p>
+          <div class="hero-acciones">
+            <a class="btn btn-primario btn-grande" routerLink="/menu">Ver menú</a>
+            <a class="btn btn-secundario btn-grande" routerLink="/pedido">
+              Ver pedido ({{ carrito.cantidad() }})
+            </a>
+            <a class="btn btn-secundario btn-grande" routerLink="/login">
+              Acceso personal
+            </a>
+          </div>
+        }
       </div>
     </section>
   `,
@@ -55,6 +79,13 @@ import { RouterLink } from '@angular/router';
       line-height: 1.15;
     }
 
+    .hero-saludo {
+      margin: 0 auto 2rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--color-texto);
+    }
+
     .hero-descripcion {
       max-width: 520px;
       margin: 0 auto 2rem;
@@ -72,7 +103,7 @@ import { RouterLink } from '@angular/router';
     .btn-grande {
       padding: 0.9rem 1.8rem;
       font-size: 1.05rem;
-      min-width: 190px;
+      min-width: 210px;
     }
 
     @media (max-width: 600px) {
@@ -86,4 +117,7 @@ import { RouterLink } from '@angular/router';
     }
   `,
 })
-export class Inicio {}
+export class Inicio {
+  auth = inject(Auth);
+  carrito = inject(Carrito);
+}

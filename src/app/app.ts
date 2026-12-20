@@ -6,6 +6,7 @@ import {
   RouterOutlet,
 } from '@angular/router';
 import { Auth } from './services/auth';
+import { Carrito } from './services/carrito';
 import { Pedidos } from './services/pedidos';
 
 @Component({
@@ -17,6 +18,7 @@ import { Pedidos } from './services/pedidos';
 export class App {
   private router = inject(Router);
   auth = inject(Auth);
+  carrito = inject(Carrito);
   pedidos = inject(Pedidos);
   protected readonly title = signal('RestauranteItq');
 

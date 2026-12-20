@@ -7,16 +7,16 @@ import { Auth } from '../services/auth';
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const auth = inject(Auth);
   const router = inject(Router);
-  const token = auth.token();
+  const token = auth.estaLogueado() ? auth.token() : null;
 
   const conToken = token
     ? req.clone({ setHeaders: { Authorization: 'Bearer ' + token } })
     : req;
 
   return next(conToken).pipe(
-    catchError(err => {
+    catchError((err) => {
       if (err.status === 401) {
-        auth.salir();
+        auth.limpiar();
         router.navigate(['/login']);
       }
       return throwError(() => err);

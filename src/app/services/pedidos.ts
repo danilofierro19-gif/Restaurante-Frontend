@@ -10,7 +10,7 @@ import {
   signal,
 } from '@angular/core';
 import { tap } from 'rxjs';
-import { PedidoDto } from '../models/pedido';
+import { NuevoPedido, PedidoDto } from '../models/pedido';
 import { Auth } from './auth';
 import { mensajeDeError } from './errores';
 
@@ -54,6 +54,10 @@ export class Pedidos implements OnDestroy {
     return this.http
       .get<PedidoDto[]>(`${this.url}/activos`)
       .pipe(tap((pedidos) => this.lista.set(pedidos)));
+  }
+
+  enviar(p: NuevoPedido) {
+    return this.http.post<PedidoDto>(this.url, p);
   }
 
   avanzar(id: number) {

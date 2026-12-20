@@ -19,14 +19,36 @@ export class AdminPlatos {
   private categoriasSrv = inject(Categorias);
 
   lista = signal<Plato[]>([]);
-  categorias = signal<Categoria[]>([]);
+  categoriasApi = signal<Categoria[]>([]);
+  busqueda = signal('');
+  categoria = signal('');
   cargando = signal(true);
+  porBorrar = signal<number | null>(null);
   eliminandoId = signal<number | null>(null);
   error = signal('');
 
   categoriasPorId = computed(
-    () => new Map(this.categorias().map((c) => [c.id, c.nombre]))
+    () => new Map(this.categoriasApi().map((c) => [c.id, c.nombre]))
   );
+
+  categorias = computed(() => {
+    const unicas = new Set(
+      this.lista().map((p) => this.nombreCategoria(p))
+    );
+    return Array.from(unicas).sort((a, b) => a.localeCompare(b, 'es'));
+  });
+
+  filtrados = computed(() => {
+    const texto = this.busqueda().trim().toLowerCase();
+    const cat = this.categoria();
+    return this.lista().filter((p) => {
+      const coincideTexto =
+        !texto || p.nombre.toLowerCase().includes(texto);
+      const coincideCategoria =
+        !cat || this.nombreCategoria(p) === cat;
+      return coincideTexto && coincideCategoria;
+    });
+  });
 
   constructor() {
     this.cargarCategorias();
@@ -35,7 +57,7 @@ export class AdminPlatos {
 
   cargarCategorias() {
     this.categoriasSrv.listar().subscribe({
-      next: (cats) => this.categorias.set(cats),
+      next: (cats) => this.categoriasApi.set(cats),
       error: () => {
         // Si falla la carga de categorías, se usa p.categoria o el id como respaldo
       },
@@ -59,16 +81,14 @@ export class AdminPlatos {
 
   nombreCategoria(p: Plato): string {
     return (
-      p.categoria ||
+      p.categoria?.trim() ||
       this.categoriasPorId().get(p.categoriaId) ||
       `Categoría ${p.categoriaId}`
     );
   }
 
-  eliminar(p: Plato) {
-    if (!confirm(`¿Eliminar "${p.nombre}"?`)) {
-      return;
-    }
+  confirmarEliminar(p: Plato) {
+    if (this.eliminandoId() !== null) return;
 
     this.eliminandoId.set(p.id);
     this.error.set('');
@@ -78,6 +98,7 @@ export class AdminPlatos {
       .subscribe({
         next: () => {
           this.lista.update((items) => items.filter((item) => item.id !== p.id));
+          this.porBorrar.set(null);
         },
         error: (e) => this.error.set(mensajeDeError(e)),
       });

@@ -12,7 +12,7 @@ export interface ItemPedido {
 
 export interface NuevoPedido {
   mesaNumero: number;
-  observacion?: string | null;
+  observacion: string | null;
   items: ItemPedido[];
 }
 

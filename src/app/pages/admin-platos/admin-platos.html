@@ -2,7 +2,9 @@
   <header class="cabecera">
     <div>
       <h1>Administrar carta</h1>
-      <p class="subtitulo">Platos disponibles: {{ lista().length }}</p>
+      <p class="subtitulo">
+        Mostrando {{ filtrados().length }} de {{ lista().length }} platos
+      </p>
     </div>
     <a class="btn btn-primario" routerLink="/admin/platos/nuevo">Nuevo plato</a>
   </header>
@@ -19,50 +21,96 @@
   @if (cargando()) {
     <p class="estado-carga">Cargando...</p>
   } @else if (lista().length) {
-    <div class="tabla-contenedor">
-      <table>
-        <thead>
-          <tr>
-            <th>Nombre</th>
-            <th>Categoría</th>
-            <th>Precio</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (p of lista(); track p.id) {
-            <tr>
-              <td>
-                <strong>{{ p.nombre }}</strong>
-                @if (p.descripcion) {
-                  <div class="descripcion">{{ p.descripcion }}</div>
-                }
-              </td>
-              <td>{{ nombreCategoria(p) }}</td>
-              <td>{{ p.precio | currency }}</td>
-              <td>
-                <div class="acciones">
-                  <a
-                    class="btn btn-secundario btn-sm"
-                    [routerLink]="['/admin/platos', p.id]"
-                  >
-                    Editar
-                  </a>
-                  <button
-                    type="button"
-                    class="btn btn-peligro btn-sm"
-                    [disabled]="eliminandoId() === p.id"
-                    (click)="eliminar(p)"
-                  >
-                    {{ eliminandoId() === p.id ? 'Eliminando…' : 'Eliminar' }}
-                  </button>
-                </div>
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
+    <div class="filtros">
+      <input
+        type="search"
+        [value]="busqueda()"
+        (input)="busqueda.set($any($event.target).value)"
+        placeholder="Buscar plato por nombre..."
+        aria-label="Buscar plato por nombre"
+      >
+      <select
+        [value]="categoria()"
+        (change)="categoria.set($any($event.target).value)"
+        aria-label="Filtrar por categoría"
+      >
+        <option value="">Todas las categorías</option>
+        @for (c of categorias(); track c) {
+          <option [value]="c">{{ c }}</option>
+        }
+      </select>
     </div>
+
+    @if (filtrados().length) {
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Categoría</th>
+              <th>Precio</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of filtrados(); track p.id) {
+              <tr>
+                <td>
+                  <strong>{{ p.nombre }}</strong>
+                  @if (p.descripcion) {
+                    <div class="descripcion">{{ p.descripcion }}</div>
+                  }
+                </td>
+                <td>{{ nombreCategoria(p) }}</td>
+                <td>{{ p.precio | currency }}</td>
+                <td>
+                  <div class="acciones">
+                    @if (porBorrar() === p.id) {
+                      <span class="confirmacion-texto">¿Eliminar?</span>
+                      <button
+                        type="button"
+                        class="btn btn-peligro btn-sm"
+                        [disabled]="eliminandoId() === p.id"
+                        (click)="confirmarEliminar(p)"
+                      >
+                        {{ eliminandoId() === p.id ? 'Eliminando…' : 'Sí' }}
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-secundario btn-sm"
+                        [disabled]="eliminandoId() === p.id"
+                        (click)="porBorrar.set(null)"
+                      >
+                        No
+                      </button>
+                    } @else {
+                      <a
+                        class="btn btn-secundario btn-sm"
+                        [routerLink]="['/admin/platos', p.id]"
+                      >
+                        Editar
+                      </a>
+                      <button
+                        type="button"
+                        class="btn btn-peligro btn-sm"
+                        [disabled]="eliminandoId() === p.id"
+                        (click)="porBorrar.set(p.id)"
+                      >
+                        Eliminar
+                      </button>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="tarjeta-vacia">
+        <p class="vacio">No hay platos que coincidan</p>
+      </div>
+    }
   } @else if (!error()) {
     <div class="tarjeta-vacia">
       <p class="vacio">No hay platos</p>
