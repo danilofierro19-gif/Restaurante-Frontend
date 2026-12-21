@@ -1,19 +1,17 @@
 <section class="menu-publico">
-  <header class="menu-encabezado">
-    <p class="menu-etiqueta">Carta del día</p>
-    <h1>Restaurante ITQ</h1>
-    <p class="menu-bienvenida">
-      Bienvenido a nuestra mesa. Descubre nuestros platos preparados al momento
-      con ingredientes frescos de la casa.
+  <header class="hero" style="background-image: url('hero.jpg')">
+    <span class="hero-etiqueta">Carta del día</span>
+    <h1>Gastronomía que inspira</h1>
+    <p>
+      Bienvenido a nuestra mesa. Descubre nuestros platos preparados al momento con ingredientes
+      frescos de la casa.
     </p>
   </header>
 
   @if (error()) {
     <div class="alerta-error" role="alert">
       <span>{{ error() }}</span>
-      <button type="button" class="btn btn-secundario" (click)="cargar()">
-        Reintentar
-      </button>
+      <button type="button" class="btn btn-secundario" (click)="cargar()">Reintentar</button>
     </div>
   }
 
@@ -27,14 +25,19 @@
           <div class="grilla-platos">
             @for (plato of grupo.platos; track plato.id) {
               <article class="tarjeta-plato">
+                <img
+                  class="plato-foto"
+                  [src]="rutaImagen(plato)"
+                  [alt]="plato.nombre"
+                  loading="lazy"
+                  (error)="alFallar($event)"
+                />
                 <div class="plato-cuerpo">
                   <h3>{{ plato.nombre }}</h3>
                   @if (plato.descripcion) {
                     <p class="plato-descripcion">{{ plato.descripcion }}</p>
                   } @else {
-                    <p class="plato-descripcion sin-detalle">
-                      Preparación tradicional de la casa.
-                    </p>
+                    <p class="plato-descripcion sin-detalle">Preparación tradicional de la casa.</p>
                   }
                 </div>
                 <div class="plato-pie">
@@ -42,6 +45,11 @@
                 </div>
               </article>
             }
+          </div>
+          <div class="galeria" aria-hidden="true">
+            <div class="galeria-foto" style="background-image: url('galeria/1.jpg')"></div>
+            <div class="galeria-foto" style="background-image: url('galeria/2.jpg')"></div>
+            <div class="galeria-foto" style="background-image: url('galeria/3.jpg')"></div>
           </div>
         </section>
       }

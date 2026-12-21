@@ -1,4 +1,12 @@
 <article class="plato">
+  <img
+    class="plato-foto"
+    [src]="foto()"
+    [alt]="plato().nombre"
+    loading="lazy"
+    (error)="alFallar($event)"
+  >
+
   <div class="plato-cuerpo">
     <h2>{{ plato().nombre }}</h2>
     @if (plato().descripcion) {

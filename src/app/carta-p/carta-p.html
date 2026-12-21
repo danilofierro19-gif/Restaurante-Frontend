@@ -1,14 +1,14 @@
 <section class="carta">
+  <div class="hero" style="background-image: url('hero.jpg')">
+    <span class="hero-etiqueta">Restaurante ITQ</span>
+    <h1>Gastronomía que inspira</h1>
+    @if (carrito.mesa(); as mesa) {
+      <span class="mesa-etiqueta">Mesa {{ mesa }}</span>
+    }
+  </div>
+
   <header class="carta-cabecera">
-    <div>
-      <div class="carta-titulo-fila">
-        <h1>Menú del restaurante</h1>
-        @if (carrito.mesa(); as mesa) {
-          <span class="mesa-etiqueta">Mesa {{ mesa }}</span>
-        }
-      </div>
-      <p class="carta-subtitulo">Elige tus platos para armar tu pedido.</p>
-    </div>
+    <p class="carta-subtitulo">Elige tus platos para armar tu pedido.</p>
 
     <a class="resumen-pedido" routerLink="/pedido">
       Tu pedido: {{ carrito.cantidad() }}
@@ -16,6 +16,8 @@
       {{ carrito.total() | currency }}
     </a>
   </header>
+
+  <!-- el resto (error, cargando, menú) queda igual -->
 
   @if (error()) {
     <div class="alerta-error" role="alert">
