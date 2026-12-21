@@ -6,7 +6,7 @@ import { Categoria } from '../../models/categoria';
 import { Categorias } from '../../services/categorias';
 import { mensajeDeError } from '../../services/errores';
 import { Platos } from '../../services/platos';
-
+import { alFallarImagen, IMAGEN_PLACEHOLDER } from '../../models/imagen-plato';
 @Component({
   selector: 'app-plato-form',
   imports: [ReactiveFormsModule, RouterLink],
@@ -19,7 +19,7 @@ export class PlatoForm {
   private router = inject(Router);
   private platos = inject(Platos);
   private categoriasSrv = inject(Categorias);
-
+  
   id = Number(this.route.snapshot.paramMap.get('id')) || null;
 
   cargando = signal(false);
@@ -27,7 +27,8 @@ export class PlatoForm {
   error = signal('');
   errorCarga = signal('');
   categorias = signal<Categoria[]>([]);
-
+  alFallar = alFallarImagen;
+fotoActual = this.id ? `platos/${this.id}.jpg` : IMAGEN_PLACEHOLDER;
   form = this.fb.nonNullable.group({
     nombre: ['', [Validators.required, Validators.maxLength(100)]],
     descripcion: ['', [Validators.maxLength(250)]],

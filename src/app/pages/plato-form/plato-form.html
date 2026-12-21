@@ -8,26 +8,32 @@
       <div class="alerta-error" role="alert">
         <span>{{ errorCarga() }}</span>
         @if (id) {
-          <button
-            type="button"
-            class="btn btn-secundario"
-            (click)="cargarPlato(id)"
-          >
+          <button type="button" class="btn btn-secundario" (click)="cargarPlato(id)">
             Reintentar
           </button>
         }
       </div>
       <a class="btn btn-secundario" routerLink="/admin/platos">Volver a la carta</a>
     } @else {
+      <div class="foto-plato">
+        <img
+          class="foto-plato-img"
+          [src]="fotoActual"
+          [alt]="'Foto de ' + form.controls.nombre.value"
+          (error)="alFallar($event)"
+        />
+        <p class="foto-ayuda">
+          @if (id) {
+            Esta foto se lee de <code>public/platos/{{ id }}.jpg</code>
+          } @else {
+            Al guardar, la foto se agrega como <code>public/platos/&lt;id&gt;.jpg</code>
+          }
+        </p>
+      </div>
       <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
         <div class="campo">
           <label for="nombre">Nombre</label>
-          <input
-            id="nombre"
-            type="text"
-            formControlName="nombre"
-            placeholder="Ej. Seco de pollo"
-          >
+          <input id="nombre" type="text" formControlName="nombre" placeholder="Ej. Seco de pollo" />
           @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
             <p class="campo-error">
               @if (form.controls.nombre.errors?.['required']) {
@@ -47,10 +53,7 @@
             formControlName="descripcion"
             placeholder="Descripción breve del plato (opcional)"
           ></textarea>
-          @if (
-            form.controls.descripcion.touched &&
-            form.controls.descripcion.invalid
-          ) {
+          @if (form.controls.descripcion.touched && form.controls.descripcion.invalid) {
             <p class="campo-error">
               @if (form.controls.descripcion.errors?.['maxlength']) {
                 La descripción no puede superar los 250 caracteres.
@@ -62,13 +65,7 @@
         <div class="fila-doble">
           <div class="campo">
             <label for="precio">Precio</label>
-            <input
-              id="precio"
-              type="number"
-              step="0.01"
-              min="0.01"
-              formControlName="precio"
-            >
+            <input id="precio" type="number" step="0.01" min="0.01" formControlName="precio" />
             @if (form.controls.precio.touched && form.controls.precio.invalid) {
               <p class="campo-error">
                 @if (form.controls.precio.errors?.['required']) {
@@ -89,10 +86,7 @@
                 <option [ngValue]="1">Categoría 1</option>
               }
             </select>
-            @if (
-              form.controls.categoriaId.touched &&
-              form.controls.categoriaId.invalid
-            ) {
+            @if (form.controls.categoriaId.touched && form.controls.categoriaId.invalid) {
               <p class="campo-error">La categoría es obligatoria.</p>
             }
           </div>
@@ -104,11 +98,7 @@
 
         <div class="acciones">
           <a class="btn btn-secundario" routerLink="/admin/platos">Cancelar</a>
-          <button
-            type="submit"
-            class="btn btn-primario"
-            [disabled]="guardando() || !form.dirty"
-          >
+          <button type="submit" class="btn btn-primario" [disabled]="guardando() || !form.dirty">
             {{ guardando() ? 'Guardando…' : 'Guardar' }}
           </button>
         </div>
