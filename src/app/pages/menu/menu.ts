@@ -5,6 +5,7 @@ import { Plato } from '../../models/plato';
 import { Categorias } from '../../services/categorias';
 import { mensajeDeError } from '../../services/errores';
 import { Platos } from '../../services/platos';
+import { alFallarImagen, rutaImagen } from '../../models/imagen-plato';
 
 export interface GrupoCategoria {
   categoria: string;
@@ -20,12 +21,14 @@ export interface GrupoCategoria {
 export class Menu {
   private platosSrv = inject(Platos);
   private categoriasSrv = inject(Categorias);
-
+  
+  rutaImagen = rutaImagen;
+  alFallar = alFallarImagen;
   platos = signal<Plato[]>([]);
   categorias = signal<Categoria[]>([]);
   cargando = signal(true);
   error = signal('');
-
+  
   grupos = computed<GrupoCategoria[]>(() => {
     const mapaCategorias = new Map(
       this.categorias().map((c) => [c.id, c.nombre])
