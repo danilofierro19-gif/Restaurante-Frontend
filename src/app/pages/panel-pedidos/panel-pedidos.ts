@@ -74,6 +74,10 @@ export class PanelPedidos {
     return todas;
   });
 
+  totalVisible = computed(() =>
+    this.columnas().reduce((acc, col) => acc + col.pedidos.length, 0)
+  );
+
   constructor() {
     this.cargar(true);
 

@@ -83,6 +83,7 @@
 
 table {
   width: 100%;
+  min-width: 460px;
   border-collapse: collapse;
 }
 
@@ -104,4 +105,12 @@ tbody tr:nth-child(even) {
 
 tbody tr:last-child td {
   border-bottom: 0;
+}
+
+@media (max-width: 767px) {
+  .tabla-contenedor {
+    box-shadow:
+      inset -12px 0 12px -10px rgba(43, 33, 24, 0.22),
+      var(--sombra);
+  }
 }

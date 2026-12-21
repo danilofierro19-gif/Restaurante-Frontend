@@ -53,6 +53,16 @@ export class Carrito {
     }
   }
 
+  limpiarMesa() {
+    this.mesa.set(null);
+    if (!isPlatformBrowser(this.platformId)) return;
+    try {
+      localStorage.removeItem(this.claveMesa);
+    } catch {
+      // Ignorar errores de almacenamiento
+    }
+  }
+
   agregar(plato: Plato) {
     this.items.update((lista) => {
       const existente = lista.find((item) => item.plato.id === plato.id);

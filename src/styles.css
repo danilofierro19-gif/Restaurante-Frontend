@@ -42,6 +42,8 @@ a {
 input,
 select,
 textarea {
+  max-width: 100%;
+  min-width: 0;
   font: inherit;
   color: var(--color-texto);
   background: var(--color-superficie);

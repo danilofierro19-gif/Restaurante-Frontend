@@ -11,7 +11,8 @@
     </div>
 
     <a class="resumen-pedido" routerLink="/pedido">
-      Tu pedido: {{ carrito.cantidad() }} platos ·
+      Tu pedido: {{ carrito.cantidad() }}
+      {{ carrito.cantidad() === 1 ? 'plato' : 'platos' }} ·
       {{ carrito.total() | currency }}
     </a>
   </header>

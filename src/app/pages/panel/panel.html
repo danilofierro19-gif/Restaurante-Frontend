@@ -32,6 +32,10 @@
           <strong>Reporte del día</strong>
           <span>Ventas, ticket promedio y top de platos.</span>
         </a>
+        <a class="tarjeta-acceso" routerLink="/admin/mesas">
+          <strong>Códigos QR de mesas</strong>
+          <span>Ver e imprimir el QR de cada mesa.</span>
+        </a>
       }
       @if (auth.tieneRol('Administrador', 'Mesero', 'Cocina')) {
         <a class="tarjeta-acceso" routerLink="/pedidos">

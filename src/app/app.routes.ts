@@ -14,7 +14,7 @@ import { Reporte } from './reporte/reporte';
 import { authGuard } from './auth/auth.guard';
 import { rolGuard } from './auth/rol-guard';
 import { loginGuard } from './auth/login-guard';
-
+import { AdminMesas } from './pages/admin-mesas/admin-mesas';
 const soloAdmin = {
   canActivate: [rolGuard],
   data: { roles: ['Administrador'] },
@@ -53,6 +53,7 @@ export const routes: Routes = [
   { path: 'admin/platos', component: AdminPlatos, ...soloAdmin },
   { path: 'admin/platos/nuevo', component: PlatoForm, ...soloAdmin },
   { path: 'admin/platos/:id', component: PlatoForm, ...soloAdmin },
+  { path: 'admin/mesas', component: AdminMesas, ...soloAdmin },
   { path: 'reporte', component: Reporte, ...soloAdmin },
   { path: '**', redirectTo: '' },
 ];

@@ -110,4 +110,10 @@ tbody tr:last-child td {
   .filtros {
     grid-template-columns: 1fr;
   }
+
+  .tabla-contenedor {
+    box-shadow:
+      inset -12px 0 12px -10px rgba(43, 33, 24, 0.22),
+      var(--sombra);
+  }
 }

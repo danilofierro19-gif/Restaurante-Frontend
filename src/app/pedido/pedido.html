@@ -117,7 +117,10 @@
 
     <footer class="pedido-resumen">
       <div class="total-bloque">
-        <span class="total-etiqueta">Total</span>
+        <span class="total-etiqueta">
+          Total ({{ carrito.cantidad() }}
+          {{ carrito.cantidad() === 1 ? 'plato' : 'platos' }})
+        </span>
         <strong class="total-valor">{{ carrito.total() | currency }}</strong>
       </div>
 
@@ -133,7 +136,7 @@
         <a class="btn btn-secundario" routerLink="/carta">Seguir pidiendo</a>
         <button
           type="button"
-          class="btn btn-primario"
+          class="btn btn-primario btn-enviar"
           [disabled]="
             enviando() || !carrito.mesa() || carrito.items().length === 0
           "

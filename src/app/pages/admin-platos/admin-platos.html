@@ -3,7 +3,8 @@
     <div>
       <h1>Administrar carta</h1>
       <p class="subtitulo">
-        Mostrando {{ filtrados().length }} de {{ lista().length }} platos
+        Mostrando {{ filtrados().length }} de {{ lista().length }}
+        {{ lista().length === 1 ? 'plato' : 'platos' }}
       </p>
     </div>
     <a class="btn btn-primario" routerLink="/admin/platos/nuevo">Nuevo plato</a>

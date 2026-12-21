@@ -1,4 +1,5 @@
 import { CurrencyPipe } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
@@ -71,7 +72,15 @@ export class Pedido {
           this.observacion.set('');
         },
         error: (e) => {
-          this.error.set(mensajeDeError(e));
+          const msg = mensajeDeError(e);
+          this.error.set(msg);
+          if (
+            e instanceof HttpErrorResponse &&
+            e.status === 404 &&
+            msg.toLowerCase().includes('mesa')
+          ) {
+            this.carrito.limpiarMesa();
+          }
         },
       });
   }

@@ -1,0 +1,54 @@
+<section class="mesas">
+  <header class="cabecera">
+    <div>
+      <h1>Mesas y códigos QR</h1>
+      <p class="sub">
+        Imprime el código de cada mesa y pégalo en ella. El cliente lo escanea para pedir.
+      </p>
+    </div>
+    <button type="button" class="accion primaria" (click)="imprimir()" [disabled]="!hayQr()">
+      Imprimir QR
+    </button>
+  </header>
+
+  @if (cargando()) {
+    <p class="estado">Cargando…</p>
+  } @else if (error()) {
+    <div class="alerta" role="alert">
+      <span>{{ error() }}</span>
+      <button type="button" class="accion" (click)="cargar()">Reintentar</button>
+    </div>
+  } @else if (mesas().length === 0) {
+    <p class="estado">No hay mesas registradas.</p>
+  } @else {
+    <div class="rejilla">
+      @for (m of mesas(); track m.id) {
+        <article class="tarjeta">
+          <h2>Mesa {{ m.numero }}</h2>
+          @if (m.capacidad) {
+            <p class="capacidad">Capacidad: {{ m.capacidad }} personas</p>
+          }
+
+          <div class="qr">
+            @if (m.qrSafe) {
+              <img [src]="m.qrSafe" [alt]="'Código QR de la mesa ' + m.numero" />
+            } @else if (m.qrError) {
+              <div class="error-qr" role="alert">
+                <p>{{ m.qrError }}</p>
+                <button type="button" class="accion" (click)="cargarQr(m.id)">Reintentar</button>
+              </div>
+            } @else {
+              <p class="estado">Generando…</p>
+            }
+          </div>
+
+          @if (m.qrSafe) {
+            <a class="accion" [href]="m.qrSafe" [download]="'mesa-' + m.numero + '.png'">
+              Descargar
+            </a>
+          }
+        </article>
+      }
+    </div>
+  }
+</section>
